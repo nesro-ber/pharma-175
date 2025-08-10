@@ -21,6 +21,12 @@ UI preferences:
 - **Mobile UI improvements**: Enhanced category icons for better mobile experience
   - Reduced icon and text sizes for mobile devices (responsive with md: breakpoints)
   - Shortened category text: "Pharmaceutique" → "Pharma", kept "Parapharma" and "Cosmétique"
+  - Added meaningful icons: pill icon for Pharma, heart icon for Parapharma, mirror icon for Cosmétique
+  - Removed descriptive text (Médicaments, Bien-être, Beauté) for cleaner mobile design
+  - Improved mobile spacing and padding with responsive design classes
+- **Mobile UI improvements**: Enhanced category icons for better mobile experience
+  - Reduced icon and text sizes for mobile devices (responsive with md: breakpoints)
+  - Shortened category text: "Pharmaceutique" → "Pharma", kept "Parapharma" and "Cosmétique"
   - Added meaningful icons: pill icon for Pharma, shield icon for Parapharma, lipstick icon for Cosmétique
   - Improved mobile spacing and padding with responsive design classes
 

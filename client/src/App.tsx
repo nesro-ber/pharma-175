@@ -813,12 +813,11 @@ function App() {
                   <div className="bg-gradient-to-br from-green-500 to-green-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
                     {/* Medicine/Pill icon */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M17.5 6.5a3 3 0 00-4.24 0L6.5 13.26a3 3 0 004.24 4.24L17.5 10.74a3 3 0 000-4.24z"/>
-                      <path d="M15.08 8.92L8.92 15.08a1.5 1.5 0 01-2.12-2.12L12.96 6.8a1.5 1.5 0 012.12 2.12z"/>
+                      <path d="M10.5 2C8.57 2 7 3.57 7 5.5v1C7 8.43 8.57 10 10.5 10h3C15.43 10 17 8.43 17 6.5v-1C17 3.57 15.43 2 13.5 2h-3zm0 2h3c.83 0 1.5.67 1.5 1.5v1c0 .83-.67 1.5-1.5 1.5h-3C9.67 8 9 7.33 9 6.5v-1C9 4.67 9.67 4 10.5 4z"/>
+                      <path d="M12 12c-3.31 0-6 2.69-6 6v2c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-2c0-3.31-2.69-6-6-6zm-2 6c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm4 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-green-800">Pharma</h3>
-                  <p className="text-xs md:text-sm text-green-600 mt-1 text-center">Médicaments</p>
                 </div>
 
                 {/* Parapharma */}
@@ -830,14 +829,12 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Health/Shield icon */}
+                    {/* Heart/Health icon */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 10 5.16-.26 9-4.45 9-10V7l-9-5z"/>
-                      <path d="M12 7v5l3 3-1.5 1.5L9 12V7h3z" fill="white" opacity="0.7"/>
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-blue-800">Parapharma</h3>
-                  <p className="text-xs md:text-sm text-blue-600 mt-1 text-center">Bien-être</p>
                 </div>
 
                 {/* Cosmétique */}
@@ -849,13 +846,13 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-pink-500 to-pink-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Lipstick/Beauty icon */}
+                    {/* Mirror/Beauty icon */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M18.5 1.15L17.97 1L17 1.45l2.25 1.6c.42.3.68.78.68 1.28v.17L19.5 4.85c.33.31.5.76.5 1.26V12c0 2.21-1.79 4-4 4H8c-2.21 0-4-1.79-4-4V6.1c0-.5.17-.95.5-1.26l-.43-.35V4.32c0-.5.26-.98.68-1.28L7 1.45 6.03 1 5.5 1.15c-.81.23-1.5 1.01-1.5 1.85v.5L4.43 4.19C3.6 4.69 3 5.61 3 6.6V12c0 3.31 2.69 6 6 6h6c3.31 0 6-2.69 6-6V6.6c0-.99-.6-1.91-1.43-2.41L20 3.5V3c0-.84-.69-1.62-1.5-1.85z"/>
+                      <circle cx="12" cy="9" r="7" fill="none" stroke="currentColor" strokeWidth="2"/>
+                      <path d="M12 16v6m0 0h-3m3 0h3" stroke="currentColor" strokeWidth="2" fill="none"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-pink-800">Cosmétique</h3>
-                  <p className="text-xs md:text-sm text-pink-600 mt-1 text-center">Beauté</p>
                 </div>
               </div>
 
