@@ -939,7 +939,14 @@ function App() {
               onSearchChange={handleSearchChange}
               searchMode={filters.searchMode}
               onSearchModeChange={handleSearchModeChange}
-              hidePharmacySearch={authState.isAuthenticated && !selectedPharmacy && (authState.userType === 'pharmacy' || authState.userType === 'labo' || authState.userType === 'grossiste') || !!selectedPharmacy}
+              hidePharmacySearch={
+                // Hide for authenticated users (except when viewing specific pharmacy)
+                (authState.isAuthenticated && !selectedPharmacy && (authState.userType === 'pharmacy' || authState.userType === 'labo' || authState.userType === 'grossiste')) ||
+                // Hide when viewing specific pharmacy
+                !!selectedPharmacy ||
+                // Hide for non-logged users when in category view (not in search mode)
+                (!authState.isAuthenticated && !showSearch)
+              }
             />
             {filters.searchMode === 'medicament' && (
               <FilterBar 
