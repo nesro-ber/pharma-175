@@ -811,10 +811,9 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-green-500 to-green-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* local_pharmacy Material Icon */}
+                    {/* Pharmacy cross */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M17.5 11.6L19 7l-1.5-4L4 5.5 5.5 10l1.5 4 10.5-2.4z"/>
-                      <path d="M12.5 8.5h-2v2h-2v2h2v2h2v-2h2v-2h-2v-2z" fill="currentColor"/>
+                      <path d="M21 5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5zm-8 11h-2v-3H8v-2h3V8h2v3h3v2h-3v3z"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-green-800">Pharma</h3>
@@ -829,9 +828,9 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* medical_services Material Icon */}
+                    {/* Health heart */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M19 8h-2v3h-3v2h3v3h2v-3h3v-2h-3V8zM4 6h5v2h2V6h1V4H4v2zm0 4h8v2H4v-2zm0 4h8v2H4v-2z"/>
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-blue-800">Parapharma</h3>
@@ -846,10 +845,9 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-pink-500 to-pink-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* spa Material Icon */}
+                    {/* Beauty sparkle */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <circle cx="12" cy="12" r="3"/>
-                      <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/>
+                      <path d="M12 0l3 9h9l-7.5 5.5L19 24l-7-5-7 5 2.5-9.5L0 9h9z"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-pink-800">Cosmétique</h3>
