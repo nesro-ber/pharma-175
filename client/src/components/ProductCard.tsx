@@ -1,6 +1,6 @@
 import React from 'react';
 import { Package, AlertCircle, MapPin, Phone } from 'lucide-react';
-import { Product } from '../types';
+import { Product } from '../lib/types';
 import { analyticsService } from '../services/analyticsService';
 
 interface ProductCardProps {
@@ -11,7 +11,7 @@ interface ProductCardProps {
   onClick?: () => void;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({ 
+const ProductCard: React.FC<ProductCardProps> = React.memo(({ 
   product, 
   isOwner = false, 
   onEdit, 
@@ -86,6 +86,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
             minWidth: '100%',
             maxWidth: '100%'
           }}
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             // Fallback to default image if custom image fails to load
             const target = e.target as HTMLImageElement;
@@ -95,78 +97,95 @@ const ProductCard: React.FC<ProductCardProps> = ({
           }}
         />
         
-        {/* Stock Status Overlay */}
-        <div className="absolute top-3 right-3">
-          {product.inStock ? (
-            <div className="flex items-center gap-1 bg-green-500/90 text-white px-2 py-1 rounded-full text-xs font-medium backdrop-blur-sm">
-              <Package className="h-3 w-3" />
-              En stock
-            </div>
-          ) : (
-            <div className="flex items-center gap-1 bg-red-500/90 text-white px-2 py-1 rounded-full text-xs font-medium backdrop-blur-sm">
-              <AlertCircle className="h-3 w-3" />
-              Rupture
-            </div>
-          )}
-        </div>
-
         {/* Type Badge */}
-        <div className="absolute top-3 left-3">
-          <span className={`inline-block px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs font-medium backdrop-blur-sm ${getTypeBadgeColor(product.type)}`}>
+        <div className="absolute top-2 left-2">
+          <span className={`${getTypeBadgeColor(product.type)} text-xs font-semibold px-2 py-1 rounded-full shadow-sm backdrop-blur-sm`}>
             {product.type}
           </span>
         </div>
 
-        {/* Owner Actions */}
+        {/* Stock Status */}
+        {product.stockStatus && (
+          <div className="absolute top-2 right-2">
+            <span className={`text-xs font-semibold px-2 py-1 rounded-full shadow-sm backdrop-blur-sm ${
+              product.stockStatus === 'Disponible' 
+                ? 'bg-green-500/90 text-white' 
+                : 'bg-red-500/90 text-white'
+            }`}>
+              {product.stockStatus}
+            </span>
+          </div>
+        )}
+
+        {/* Owner Actions Overlay */}
         {isOwner && (
-          <div className="owner-actions absolute bottom-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <div className="owner-actions absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-3">
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onEdit?.();
               }}
-              className="p-2 bg-blue-500/90 text-white rounded-lg hover:bg-blue-600 transition-colors backdrop-blur-sm"
-              title="Modifier le produit"
+              className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-lg transition-colors duration-200 shadow-lg"
+              title="Modifier"
             >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
+              <Package className="h-4 w-4" />
             </button>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onDelete?.();
               }}
-              className="p-2 bg-red-500/90 text-white rounded-lg hover:bg-red-600 transition-colors backdrop-blur-sm"
-              title="Supprimer le produit"
+              className="bg-red-500 hover:bg-red-600 text-white p-2 rounded-lg transition-colors duration-200 shadow-lg"
+              title="Supprimer"
             >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
+              <AlertCircle className="h-4 w-4" />
             </button>
           </div>
         )}
       </div>
 
-      {/* Product Info */}
-      <div className="p-3 sm:p-4" style={{ minHeight: '70px' }}>
-        <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 line-clamp-2 group-hover:text-green-700 transition-colors leading-tight">
+      {/* Product Details */}
+      <div className="p-4">
+        <h3 className="font-bold text-lg text-gray-900 mb-1 group-hover:text-green-700 transition-colors duration-200 line-clamp-2">
           {product.name}
         </h3>
         
+        <p className="text-sm text-gray-600 mb-2 truncate">
+          {product.description || 'Aucune description disponible'}
+        </p>
+        
+        {/* Price */}
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-1 text-sm sm:text-base font-bold text-green-600">
-            <span>{product.price.toFixed(2)}</span>
-            <span className="text-xs sm:text-sm">DA</span>
+          <span className="text-xl font-bold text-green-600">
+            {product.price.toFixed(2)} DA
+          </span>
+          {product.originalPrice && product.originalPrice > product.price && (
+            <span className="text-sm text-gray-400 line-through">
+              {product.originalPrice.toFixed(2)} DA
+            </span>
+          )}
+        </div>
+        
+        {/* Pharmacy Info */}
+        <div className="text-xs text-gray-500 mb-2 space-y-1">
+          <div className="font-medium truncate">
+            {product.pharmacyName}
           </div>
-          
-          <div className="text-xs text-gray-500 group-hover:text-green-600 transition-colors">
-            Plus d'infos
+          <div className="truncate">
+            {product.pharmacyLocation}
           </div>
         </div>
+        
+        {/* Laboratory */}
+        {product.laboratory && (
+          <div className="text-xs text-gray-600 mb-2">
+            <span className="font-medium">Labo: </span>
+            {product.laboratory}
+          </div>
+        )}
 
-        {/* Pharmacy Contact Information */}
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+        {/* Contact Actions */}
+        <div className="flex items-center gap-2 mt-3">
           {/* Phone Number */}
           {product.phoneNumber && (
             <button
@@ -200,6 +219,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
       </div>
     </div>
   );
-};
+});
 
 export default ProductCard;

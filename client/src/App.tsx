@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense, useCallback } from 'react';
 import { ShoppingBag, Plus, Edit3, Building2, ChevronDown, Loader2, MapPin, Shield } from 'lucide-react';
 import { Product, FilterState, Pharmacy, LocationState } from './lib/types';
 import { DocumentSnapshot } from 'firebase/firestore';
@@ -15,16 +15,18 @@ import SearchBar from './components/SearchBar';
 import FilterBar from './components/FilterBar';
 import ProductCard from './components/ProductCard';
 import PharmacyCard from './components/PharmacyCard';
-import AddProductForm from './components/AddProductForm';
-import EditProductForm from './components/EditProductForm';
-import FirebaseLoginForm from './components/FirebaseLoginForm';
-import ProductDetailModal from './components/ProductDetailModal';
-import Footer from './components/Footer';
-import MostSearchedProducts from './components/MostSearchedProducts';
-import LabMostSearchedProducts from './components/LabMostSearchedProducts';
 import PharmacyLogo from './components/PharmacyLogo';
 import PerformanceIndicator from './components/PerformanceIndicator';
-import AdminPage from './components/AdminPage';
+
+// Lazy load heavy components for better performance
+const AddProductForm = lazy(() => import('./components/AddProductForm'));
+const EditProductForm = lazy(() => import('./components/EditProductForm'));
+const FirebaseLoginForm = lazy(() => import('./components/FirebaseLoginForm'));
+const ProductDetailModal = lazy(() => import('./components/ProductDetailModal'));
+const Footer = lazy(() => import('./components/Footer'));
+const MostSearchedProducts = lazy(() => import('./components/MostSearchedProducts'));
+const LabMostSearchedProducts = lazy(() => import('./components/LabMostSearchedProducts'));
+const AdminPage = lazy(() => import('./components/AdminPage'));
 
 
 
@@ -463,13 +465,13 @@ function App() {
     }
   };
 
-  const handleSearchChange = (searchTerm: string) => {
+  const handleSearchChange = useCallback((searchTerm: string) => {
     setFilters(prev => ({ ...prev, searchTerm }));
-  };
+  }, []);
 
-  const handleTypeChange = (selectedType: string) => {
+  const handleTypeChange = useCallback((selectedType: string) => {
     setFilters(prev => ({ ...prev, selectedType }));
-  };
+  }, []);
 
   const handleSearchModeChange = (searchMode: 'medicament' | 'pharmacie') => {
     // If user is authenticated as pharmacy owner (not grossiste/labo), force medicament search mode
@@ -536,7 +538,11 @@ function App() {
 
   // Show admin page if requested
   if (showAdminPage) {
-    return <AdminPage onBack={() => setShowAdminPage(false)} />;
+    return (
+      <Suspense fallback={<div className="flex items-center justify-center h-screen"><Loader2 className="h-8 w-8 animate-spin text-green-500" /></div>}>
+        <AdminPage onBack={() => setShowAdminPage(false)} />
+      </Suspense>
+    );
   }
 
   return (
@@ -781,17 +787,21 @@ function App() {
         {/* Lab Analytics Section - Show for laboratory users ABOVE search bar */}
         {authState.userType === 'labo' && authState.pharmacy?.laboratoryName && (
           <div className="mb-8">
-            <LabMostSearchedProducts 
-              laboratoryName={authState.pharmacy.laboratoryName}
-              allProducts={products}
-            />
+            <Suspense fallback={<div className="bg-gray-100 rounded-xl h-32 animate-pulse" />}>
+              <LabMostSearchedProducts 
+                laboratoryName={authState.pharmacy.laboratoryName}
+                allProducts={products}
+              />
+            </Suspense>
           </div>
         )}
 
         {/* Analytics Section - Show for grossiste users ABOVE search bar */}
         {authState.userType === 'grossiste' && (
           <div className="mb-8">
-            <MostSearchedProducts />
+            <Suspense fallback={<div className="bg-gray-100 rounded-xl h-32 animate-pulse" />}>
+              <MostSearchedProducts />
+            </Suspense>
           </div>
         )}
 
@@ -926,6 +936,8 @@ function App() {
                               src={product.imageUrl || `https://images.pexels.com/photos/3683074/pexels-photo-3683074.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop`}
                               alt={product.name}
                               className="w-full h-full object-cover"
+                              loading="lazy"
+                              decoding="async"
                             />
                           </div>
                           <h4 className="font-medium text-sm text-gray-800 truncate">{product.name}</h4>
@@ -1193,17 +1205,21 @@ function App() {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Suspense fallback={<div className="h-20 bg-gray-100 animate-pulse" />}>
+        <Footer />
+      </Suspense>
 
 
 
       {/* Add Product Form - External control when needed (pharmacy accounts only) */}
       {showAddProductForm && authState.isAuthenticated && !selectedPharmacy && authState.userType !== 'grossiste' && authState.userType !== 'labo' && (
-        <AddProductForm 
-          onAddProduct={handleAddProduct} 
-          onClose={() => setShowAddProductForm(false)}
-          isOpen={showAddProductForm}
-        />
+        <Suspense fallback={<div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"><Loader2 className="h-8 w-8 animate-spin text-white" /></div>}>
+          <AddProductForm 
+            onAddProduct={handleAddProduct} 
+            onClose={() => setShowAddProductForm(false)}
+            isOpen={showAddProductForm}
+          />
+        </Suspense>
       )}
 
 
@@ -1212,37 +1228,43 @@ function App() {
 
       {/* Edit Product Form */}
       {editingProduct && (
-        <EditProductForm 
-          product={editingProduct}
-          onEditProduct={handleEditProduct}
-          onClose={() => setEditingProduct(null)}
-        />
+        <Suspense fallback={<div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"><Loader2 className="h-8 w-8 animate-spin text-white" /></div>}>
+          <EditProductForm 
+            product={editingProduct}
+            onEditProduct={handleEditProduct}
+            onClose={() => setEditingProduct(null)}
+          />
+        </Suspense>
       )}
 
       {/* Product Detail Modal */}
       {selectedProduct && (
-        <ProductDetailModal
-          product={selectedProduct}
-          isOpen={!!selectedProduct}
-          onClose={() => setSelectedProduct(null)}
-          isOwner={authState.isAuthenticated && !selectedPharmacy && selectedProduct.pharmacyId === authState.pharmacy?.id}
-          onEdit={() => {
-            setEditingProduct(selectedProduct);
-            setSelectedProduct(null);
-          }}
-          onDelete={() => {
-            handleDeleteProduct(selectedProduct.id);
-            setSelectedProduct(null);
-          }}
-        />
+        <Suspense fallback={<div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"><Loader2 className="h-8 w-8 animate-spin text-white" /></div>}>
+          <ProductDetailModal
+            product={selectedProduct}
+            isOpen={!!selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+            isOwner={authState.isAuthenticated && !selectedPharmacy && selectedProduct.pharmacyId === authState.pharmacy?.id}
+            onEdit={() => {
+              setEditingProduct(selectedProduct);
+              setSelectedProduct(null);
+            }}
+            onDelete={() => {
+              handleDeleteProduct(selectedProduct.id);
+              setSelectedProduct(null);
+            }}
+          />
+        </Suspense>
       )}
 
       {/* Login Form */}
       {showLoginForm && (
-        <FirebaseLoginForm 
-          onClose={() => setShowLoginForm(false)} 
-          onAdminAccess={() => setShowAdminPage(true)}
-        />
+        <Suspense fallback={<div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"><Loader2 className="h-8 w-8 animate-spin text-white" /></div>}>
+          <FirebaseLoginForm 
+            onClose={() => setShowLoginForm(false)} 
+            onAdminAccess={() => setShowAdminPage(true)}
+          />
+        </Suspense>
       )}
     </div>
   );
