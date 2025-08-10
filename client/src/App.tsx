@@ -810,12 +810,7 @@ function App() {
                     setShowSearch(true);
                   }}
                 >
-                  <div className="bg-gradient-to-br from-green-500 to-green-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Pharmacy cross */}
-                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M21 5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5zm-8 11h-2v-3H8v-2h3V8h2v3h3v2h-3v3z"/>
-                    </svg>
-                  </div>
+
                   <h3 className="text-sm md:text-base font-semibold text-green-800">Pharma</h3>
                 </div>
 
@@ -827,12 +822,7 @@ function App() {
                     setShowSearch(true);
                   }}
                 >
-                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Health heart */}
-                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
-                  </div>
+
                   <h3 className="text-sm md:text-base font-semibold text-blue-800">Parapharma</h3>
                 </div>
 
@@ -844,12 +834,7 @@ function App() {
                     setShowSearch(true);
                   }}
                 >
-                  <div className="bg-gradient-to-br from-pink-500 to-pink-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Beauty sparkle */}
-                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 0l3 9h9l-7.5 5.5L19 24l-7-5-7 5 2.5-9.5L0 9h9z"/>
-                    </svg>
-                  </div>
+
                   <h3 className="text-sm md:text-base font-semibold text-pink-800">Cosmétique</h3>
                 </div>
               </div>
