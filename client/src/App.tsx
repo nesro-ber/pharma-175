@@ -829,11 +829,15 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Stethoscope icon */}
-                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                      <path d="M4.83 5a3 3 0 01-1.33 4.83L2 10c-1.1 0-2-.9-2-2s.9-2 2-2l1.5.17A3 3 0 014.83 5zm0 0a9 9 0 0014.34 0M19.17 5a3 3 0 001.33 4.83L22 10c1.1 0 2-.9 2-2s-.9-2-2-2l-1.5.17A3 3 0 0019.17 5zm0 0a9 9 0 00-14.34 0"/>
-                      <circle cx="12" cy="13" r="3"/>
-                      <path d="m15 16 4 4"/>
+                    {/* Vitamin bottle icon */}
+                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 2a1 1 0 011-1h6a1 1 0 011 1v2a1 1 0 01-1 1H9a1 1 0 01-1-1V2z"/>
+                      <path d="M7 5h10a2 2 0 012 2v13a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z"/>
+                      <circle cx="10" cy="10" r="1.5" fill="rgba(255,255,255,0.7)"/>
+                      <circle cx="14" cy="10" r="1.5" fill="rgba(255,255,255,0.7)"/>
+                      <circle cx="12" cy="14" r="1.5" fill="rgba(255,255,255,0.7)"/>
+                      <circle cx="10" cy="18" r="1.5" fill="rgba(255,255,255,0.7)"/>
+                      <circle cx="14" cy="18" r="1.5" fill="rgba(255,255,255,0.7)"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-blue-800">Parapharma</h3>
@@ -848,11 +852,13 @@ function App() {
                   }}
                 >
                   <div className="bg-gradient-to-br from-pink-500 to-pink-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
-                    {/* Lipstick icon */}
+                    {/* Perfume spray icon */}
                     <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 2a2 2 0 012-2h4a2 2 0 012 2v3h-8V2z"/>
-                      <path d="M8 5h8v10a4 4 0 01-8 0V5z"/>
-                      <ellipse cx="12" cy="4" rx="2" ry="1" fill="rgba(255,255,255,0.7)"/>
+                      <path d="M7 8h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V10a2 2 0 012-2z"/>
+                      <path d="M9 8V6a1 1 0 011-1h4a1 1 0 011 1v2"/>
+                      <path d="M12 3V1m0 0l-1.5 1.5M12 1l1.5 1.5"/>
+                      <circle cx="12" cy="14" r="2" fill="rgba(255,255,255,0.3)"/>
+                      <path d="M19 11l3-2-1-2-3 2" stroke="rgba(255,255,255,0.7)" strokeWidth="1.5" fill="none"/>
                     </svg>
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-pink-800">Cosmétique</h3>
