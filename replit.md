@@ -12,7 +12,19 @@ UI preferences:
 - Hide pharmacy/medicament toggle when viewing specific pharmacy - completed Jan 8, 2025
 - Hide product counts in header for non-logged users - completed Jan 8, 2025
 
-## Recent Changes - Aug 9, 2025
+## Recent Changes - Aug 10, 2025
+- **Migration completed**: Successfully migrated from Replit Agent to standard Replit environment
+  - Fixed missing tsx dependency issue for TypeScript execution
+  - All packages installed and working correctly
+  - Server running successfully on port 5000
+  - Preserved existing Firebase integration and beautiful frontend design
+- **Mobile UI improvements**: Enhanced category icons for better mobile experience
+  - Reduced icon and text sizes for mobile devices (responsive with md: breakpoints)
+  - Shortened category text: "Pharmaceutique" → "Pharma", kept "Parapharma" and "Cosmétique"
+  - Added meaningful icons: pill icon for Pharma, shield icon for Parapharma, lipstick icon for Cosmétique
+  - Improved mobile spacing and padding with responsive design classes
+
+## Previous Changes - Aug 9, 2025
 - **Performance optimization completed**: Major cleanup to improve website speed and loading times
   - Removed unnecessary files: RegisterForm.tsx, ProductGrid.tsx, LoginForm.tsx, addTestProducts.ts, types/index.ts
   - Eliminated legacy API functions (getProductsLegacy, getProductsByPharmacyLegacy, getAllProductsLegacy)

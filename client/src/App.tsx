@@ -800,57 +800,62 @@ function App() {
           <div className="mb-8 space-y-12">
             {/* Category Icons */}
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-800 mb-8">Explorez nos produits par catégorie</h2>
-              <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+              <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 md:mb-8">Explorez nos produits par catégorie</h2>
+              <div className="grid grid-cols-3 gap-3 md:gap-6 max-w-lg md:max-w-2xl mx-auto">
                 {/* Pharmaceutique */}
                 <div 
-                  className="flex flex-col items-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl cursor-pointer hover:shadow-lg transition-all duration-200 border-2 border-transparent hover:border-green-200"
+                  className="flex flex-col items-center p-3 md:p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl md:rounded-2xl cursor-pointer hover:shadow-lg transition-all duration-200 border-2 border-transparent hover:border-green-200"
                   onClick={() => {
                     setFilters(prev => ({ ...prev, selectedType: 'Pharmaceutique', searchTerm: '', searchMode: 'medicament' }));
                     setShowSearch(true);
                   }}
                 >
-                  <div className="bg-gradient-to-br from-green-500 to-green-600 p-4 rounded-2xl shadow-lg mb-4">
-                    <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 11.172V5L8 4z" />
+                  <div className="bg-gradient-to-br from-green-500 to-green-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
+                    {/* Medicine/Pill icon */}
+                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M17.5 6.5a3 3 0 00-4.24 0L6.5 13.26a3 3 0 004.24 4.24L17.5 10.74a3 3 0 000-4.24z"/>
+                      <path d="M15.08 8.92L8.92 15.08a1.5 1.5 0 01-2.12-2.12L12.96 6.8a1.5 1.5 0 012.12 2.12z"/>
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-green-800">Pharmaceutique</h3>
-                  <p className="text-sm text-green-600 mt-2">Médicaments & Traitements</p>
+                  <h3 className="text-sm md:text-base font-semibold text-green-800">Pharma</h3>
+                  <p className="text-xs md:text-sm text-green-600 mt-1 text-center">Médicaments</p>
                 </div>
 
                 {/* Parapharma */}
                 <div 
-                  className="flex flex-col items-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl cursor-pointer hover:shadow-lg transition-all duration-200 border-2 border-transparent hover:border-blue-200"
+                  className="flex flex-col items-center p-3 md:p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl md:rounded-2xl cursor-pointer hover:shadow-lg transition-all duration-200 border-2 border-transparent hover:border-blue-200"
                   onClick={() => {
                     setFilters(prev => ({ ...prev, selectedType: 'Parapharma', searchTerm: '', searchMode: 'medicament' }));
                     setShowSearch(true);
                   }}
                 >
-                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-4 rounded-2xl shadow-lg mb-4">
-                    <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
+                    {/* Health/Shield icon */}
+                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 10 5.16-.26 9-4.45 9-10V7l-9-5z"/>
+                      <path d="M12 7v5l3 3-1.5 1.5L9 12V7h3z" fill="white" opacity="0.7"/>
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-blue-800">Parapharma</h3>
-                  <p className="text-sm text-blue-600 mt-2">Bien-être & Santé</p>
+                  <h3 className="text-sm md:text-base font-semibold text-blue-800">Parapharma</h3>
+                  <p className="text-xs md:text-sm text-blue-600 mt-1 text-center">Bien-être</p>
                 </div>
 
                 {/* Cosmétique */}
                 <div 
-                  className="flex flex-col items-center p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl cursor-pointer hover:shadow-lg transition-all duration-200 border-2 border-transparent hover:border-pink-200"
+                  className="flex flex-col items-center p-3 md:p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl md:rounded-2xl cursor-pointer hover:shadow-lg transition-all duration-200 border-2 border-transparent hover:border-pink-200"
                   onClick={() => {
                     setFilters(prev => ({ ...prev, selectedType: 'Cosmétique', searchTerm: '', searchMode: 'medicament' }));
                     setShowSearch(true);
                   }}
                 >
-                  <div className="bg-gradient-to-br from-pink-500 to-pink-600 p-4 rounded-2xl shadow-lg mb-4">
-                    <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  <div className="bg-gradient-to-br from-pink-500 to-pink-600 p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 md:mb-4">
+                    {/* Lipstick/Beauty icon */}
+                    <svg className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M18.5 1.15L17.97 1L17 1.45l2.25 1.6c.42.3.68.78.68 1.28v.17L19.5 4.85c.33.31.5.76.5 1.26V12c0 2.21-1.79 4-4 4H8c-2.21 0-4-1.79-4-4V6.1c0-.5.17-.95.5-1.26l-.43-.35V4.32c0-.5.26-.98.68-1.28L7 1.45 6.03 1 5.5 1.15c-.81.23-1.5 1.01-1.5 1.85v.5L4.43 4.19C3.6 4.69 3 5.61 3 6.6V12c0 3.31 2.69 6 6 6h6c3.31 0 6-2.69 6-6V6.6c0-.99-.6-1.91-1.43-2.41L20 3.5V3c0-.84-.69-1.62-1.5-1.85z"/>
                     </svg>
                   </div>
-                  <h3 className="text-lg font-semibold text-pink-800">Cosmétique</h3>
-                  <p className="text-sm text-pink-600 mt-2">Beauté & Soins</p>
+                  <h3 className="text-sm md:text-base font-semibold text-pink-800">Cosmétique</h3>
+                  <p className="text-xs md:text-sm text-pink-600 mt-1 text-center">Beauté</p>
                 </div>
               </div>
 
