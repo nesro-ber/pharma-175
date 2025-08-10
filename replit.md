@@ -18,17 +18,16 @@ UI preferences:
   - All packages installed and working correctly
   - Server running successfully on port 5000
   - Preserved existing Firebase integration and beautiful frontend design
-- **Mobile UI improvements**: Enhanced category icons for better mobile experience
-  - Reduced icon and text sizes for mobile devices (responsive with md: breakpoints)
+- **UI improvements**: Streamlined category interface for better user experience
+  - Removed all icons from category buttons for cleaner, text-only design
   - Shortened category text: "Pharmaceutique" → "Pharma", kept "Parapharma" and "Cosmétique"
-  - Added meaningful icons: pill icon for Pharma, heart icon for Parapharma, mirror icon for Cosmétique
-  - Removed descriptive text (Médicaments, Bien-être, Beauté) for cleaner mobile design
   - Improved mobile spacing and padding with responsive design classes
-- **Mobile UI improvements**: Enhanced category icons for better mobile experience
-  - Reduced icon and text sizes for mobile devices (responsive with md: breakpoints)
-  - Shortened category text: "Pharmaceutique" → "Pharma", kept "Parapharma" and "Cosmétique"
-  - Added meaningful icons: pill icon for Pharma, shield icon for Parapharma, lipstick icon for Cosmétique
-  - Improved mobile spacing and padding with responsive design classes
+- **Toggle visibility logic implemented**: Smart medicament/pharmacy toggle behavior for non-logged users
+  - Toggle hidden when users browse categories (clean category interface)
+  - Toggle visible when users click "Recherche avancée" (full search functionality)
+  - Added fromCategory state tracking to distinguish search entry points
+  - Preserved existing behavior for all authenticated user types (pharmacy, grossiste, labo)
+  - Updated all navigation buttons (category clicks, "Voir tout", "Retour aux catégories") to properly track state
 
 ## Previous Changes - Aug 9, 2025
 - **Performance optimization completed**: Major cleanup to improve website speed and loading times

@@ -43,6 +43,7 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showAdminPage, setShowAdminPage] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [fromCategory, setFromCategory] = useState(false);
   const [filters, setFilters] = useState<FilterState>({
     searchTerm: '',
     selectedType: 'Tous',
@@ -808,6 +809,7 @@ function App() {
                   onClick={() => {
                     setFilters(prev => ({ ...prev, selectedType: 'Pharmaceutique', searchTerm: '', searchMode: 'medicament' }));
                     setShowSearch(true);
+                    setFromCategory(true);
                   }}
                 >
 
@@ -820,6 +822,7 @@ function App() {
                   onClick={() => {
                     setFilters(prev => ({ ...prev, selectedType: 'Parapharma', searchTerm: '', searchMode: 'medicament' }));
                     setShowSearch(true);
+                    setFromCategory(true);
                   }}
                 >
 
@@ -832,6 +835,7 @@ function App() {
                   onClick={() => {
                     setFilters(prev => ({ ...prev, selectedType: 'Cosmétique', searchTerm: '', searchMode: 'medicament' }));
                     setShowSearch(true);
+                    setFromCategory(true);
                   }}
                 >
 
@@ -841,7 +845,10 @@ function App() {
 
               {/* Search Button */}
               <button
-                onClick={() => setShowSearch(true)}
+                onClick={() => {
+                  setShowSearch(true);
+                  setFromCategory(false);
+                }}
                 className="mt-8 bg-gradient-to-r from-gray-600 to-gray-700 text-white px-8 py-3 rounded-full hover:from-gray-700 hover:to-gray-800 transition-all duration-200 shadow-lg hover:shadow-xl font-medium text-lg"
               >
                 🔍 Recherche avancée
@@ -900,6 +907,7 @@ function App() {
                         onClick={() => {
                           setFilters(prev => ({ ...prev, selectedType: category, searchTerm: '', searchMode: 'medicament' }));
                           setShowSearch(true);
+                          setFromCategory(true);
                         }}
                         className={styles.buttonClass}
                       >
@@ -944,8 +952,8 @@ function App() {
                 (authState.isAuthenticated && !selectedPharmacy && (authState.userType === 'pharmacy' || authState.userType === 'labo' || authState.userType === 'grossiste')) ||
                 // Hide when viewing specific pharmacy
                 !!selectedPharmacy ||
-                // Hide for non-logged users when in category view (not in search mode)
-                (!authState.isAuthenticated && !showSearch)
+                // Hide for non-logged users when coming from category selection (not from "Recherche avancée")
+                (!authState.isAuthenticated && fromCategory)
               }
             />
             {filters.searchMode === 'medicament' && (
@@ -962,6 +970,7 @@ function App() {
                 <button
                   onClick={() => {
                     setShowSearch(false);
+                    setFromCategory(false);
                     setFilters(prev => ({ ...prev, searchTerm: '', selectedType: 'Tous' }));
                   }}
                   className="text-gray-600 hover:text-gray-800 font-medium text-sm"
